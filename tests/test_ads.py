@@ -15,7 +15,7 @@ def _info(**kw):
 
 
 def test_words_and_links(tmp_path):
-    (tmp_path / "src.ko.txt").write_text("이 영상은 유료 광고를 포함하고 있습니다\n본문\n")
+    (tmp_path / "src.ko.txt").write_text("이 영상은 유료 광고를 포함하고 있습니다\n본문\n", encoding="utf-8")
     info = _info(description="전자책 50% 할인 쿠폰\nhttps://link.coupang.com/a/xyz\nsee github.com/a/b",
                  comments=[{"author_is_uploader": True, "text": "use code SAVE10"},
                            {"author_is_uploader": False, "text": "sponsored? 할인?"}])

@@ -1,7 +1,7 @@
 {
   "$schema": "https://anthropic.com/claude-code/plugin.schema.json",
   "name": "candler",
-  "version": "0.1.0-dev",
+  "version": "0.1.0",
   "description": "Inspect AI tools you saw on Reels, Shorts, or TikTok before installing them: collect, verify, statically scan without running anything, and get a rule-based verdict. Includes the candler-inspector subagent and a guard hook that blocks risky commands during an inspection.",
   "license": "MIT",
   "homepage": "https://github.com/AlBe-lang/candler",

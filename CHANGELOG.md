@@ -1,6 +1,6 @@
 # Changelog
 
-## 0.1.0.dev0 (unreleased)
+## 0.1.0 (2026-12-04)
 - `candler collect`: Instagram Reels, carousels, and image posts; YouTube Shorts and long-form; TikTok (less tested). Captions, subtitles, comments, and contact sheets of what is on screen. Image cards come in at full size without login.
 - `ads.json`: SponsorBlock sponsor segments on YouTube (looked up by a 4-character hash prefix of the video ID), paid-promotion disclosures, product promotion, and affiliate links in the caption, the creator's comments, and subtitles.
 - `candler fetch-repo`: GitHub repositories, `npm:<name>[@ver]`, and `pypi:<name>[==ver]` into a quarantine folder without running anything; registry hashes checked, install-time scripts recorded.

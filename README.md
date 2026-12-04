@@ -1,8 +1,8 @@
 <p align="center">
   <picture>
-    <source media="(prefers-color-scheme: dark)" srcset="assets/logo-dark.svg">
-    <source media="(prefers-color-scheme: light)" srcset="assets/logo-light.svg">
-    <img alt="candler" src="assets/logo-light.svg" height="56">
+    <source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/AlBe-lang/candler/main/assets/logo-dark.svg">
+    <source media="(prefers-color-scheme: light)" srcset="https://raw.githubusercontent.com/AlBe-lang/candler/main/assets/logo-light.svg">
+    <img alt="candler" src="https://raw.githubusercontent.com/AlBe-lang/candler/main/assets/logo-light.svg" height="56">
   </picture>
 </p>
 
@@ -21,14 +21,14 @@
 </p>
 
 <p align="center">
-  <strong>English</strong> · <a href="README.ko.md">한국어</a>
+  <strong>English</strong> · <a href="https://github.com/AlBe-lang/candler/blob/main/README.ko.md">한국어</a>
 </p>
 
 <p align="center">
   <picture>
-    <source media="(prefers-color-scheme: dark)" srcset="assets/hero-dark.png">
-    <source media="(prefers-color-scheme: light)" srcset="assets/hero-light.png">
-    <img alt="candler inspecting a short-form AI tool link without running it" src="assets/hero-light.png" width="100%">
+    <source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/AlBe-lang/candler/main/assets/hero-dark.png">
+    <source media="(prefers-color-scheme: light)" srcset="https://raw.githubusercontent.com/AlBe-lang/candler/main/assets/hero-light.png">
+    <img alt="candler inspecting a short-form AI tool link without running it" src="https://raw.githubusercontent.com/AlBe-lang/candler/main/assets/hero-light.png" width="100%">
   </picture>
 </p>
 
@@ -234,7 +234,7 @@ Other local coding agents (Codex CLI, Gemini CLI, Cursor, OpenCode):
 npx skills add AlBe-lang/candler
 ```
 
-Local MCP clients (Claude Desktop, Gemini CLI, Codex CLI, Antigravity): install the MCP extra (`pipx install 'candler[mcp] @ git+https://github.com/AlBe-lang/candler'`) and add `candler mcp` to your client. Config examples: [adapters/mcp-configs](adapters/mcp-configs/).
+Local MCP clients (Claude Desktop, Gemini CLI, Codex CLI, Antigravity): install the MCP extra (`pipx install 'candler[mcp] @ git+https://github.com/AlBe-lang/candler'`) and add `candler mcp` to your client. Config examples: [adapters/mcp-configs](https://github.com/AlBe-lang/candler/blob/main/adapters/mcp-configs/).
 
 ---
 
@@ -271,6 +271,6 @@ Local MCP clients (Claude Desktop, Gemini CLI, Codex CLI, Antigravity): install 
 
 ## License
 
-[MIT](LICENSE). Made in Korea.
+[MIT](https://github.com/AlBe-lang/candler/blob/main/LICENSE). Made in Korea.
 
 <sub>Illustrations created with Google Gemini. Diagrams are Mermaid source in this README.</sub>

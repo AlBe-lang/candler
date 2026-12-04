@@ -1,8 +1,8 @@
 <p align="center">
   <picture>
-    <source media="(prefers-color-scheme: dark)" srcset="assets/logo-dark.svg">
-    <source media="(prefers-color-scheme: light)" srcset="assets/logo-light.svg">
-    <img alt="candler" src="assets/logo-light.svg" height="56">
+    <source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/AlBe-lang/candler/main/assets/logo-dark.svg">
+    <source media="(prefers-color-scheme: light)" srcset="https://raw.githubusercontent.com/AlBe-lang/candler/main/assets/logo-light.svg">
+    <img alt="candler" src="https://raw.githubusercontent.com/AlBe-lang/candler/main/assets/logo-light.svg" height="56">
   </picture>
 </p>
 
@@ -21,14 +21,14 @@
 </p>
 
 <p align="center">
-  <a href="README.md">English</a> · <strong>한국어</strong>
+  <a href="https://github.com/AlBe-lang/candler/blob/main/README.md">English</a> · <strong>한국어</strong>
 </p>
 
 <p align="center">
   <picture>
-    <source media="(prefers-color-scheme: dark)" srcset="assets/hero-dark.png">
-    <source media="(prefers-color-scheme: light)" srcset="assets/hero-light.png">
-    <img alt="실행하지 않고 숏폼 AI 도구 링크를 들여다보는 candler" src="assets/hero-light.png" width="100%">
+    <source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/AlBe-lang/candler/main/assets/hero-dark.png">
+    <source media="(prefers-color-scheme: light)" srcset="https://raw.githubusercontent.com/AlBe-lang/candler/main/assets/hero-light.png">
+    <img alt="실행하지 않고 숏폼 AI 도구 링크를 들여다보는 candler" src="https://raw.githubusercontent.com/AlBe-lang/candler/main/assets/hero-light.png" width="100%">
   </picture>
 </p>
 
@@ -232,7 +232,7 @@ Claude Code:
 npx skills add AlBe-lang/candler
 ```
 
-로컬 MCP 클라이언트 (Claude Desktop, Gemini CLI, Codex CLI, Antigravity): MCP 추가 설치(`pipx install 'candler[mcp] @ git+https://github.com/AlBe-lang/candler'`) 후 클라이언트에 `candler mcp`를 등록하세요. 설정 예시: [adapters/mcp-configs](adapters/mcp-configs/).
+로컬 MCP 클라이언트 (Claude Desktop, Gemini CLI, Codex CLI, Antigravity): MCP 추가 설치(`pipx install 'candler[mcp] @ git+https://github.com/AlBe-lang/candler'`) 후 클라이언트에 `candler mcp`를 등록하세요. 설정 예시: [adapters/mcp-configs](https://github.com/AlBe-lang/candler/blob/main/adapters/mcp-configs/).
 
 ---
 
@@ -269,6 +269,6 @@ npx skills add AlBe-lang/candler
 
 ## 라이선스
 
-[MIT](LICENSE). 한국에서 만들었습니다.
+[MIT](https://github.com/AlBe-lang/candler/blob/main/LICENSE). 한국에서 만들었습니다.
 
 <sub>일러스트는 Google Gemini로 만들었습니다. 다이어그램은 이 README 안의 Mermaid 원본입니다.</sub>
