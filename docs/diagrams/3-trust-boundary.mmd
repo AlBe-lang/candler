@@ -1,0 +1,23 @@
+flowchart LR
+    subgraph U["Untrusted data"]
+        P["Post<br/>captions · subtitles<br/>comments · on-screen text"]
+        R["Repo / package files"]
+    end
+    subgraph E["candler engine"]
+        X["Collect &<br/>quarantine"]
+        S["Static scan"]
+        V["Verdict rules"]
+        K["Completeness<br/>check"]
+    end
+    subgraph M["Model judgment"]
+        J["Read contact sheets<br/>write claims & findings<br/>threat or false alarm?"]
+    end
+    P --> X
+    R --> X
+    X --> S
+    X -- "marked untrusted" --> J
+    S -- "scan results" --> J
+    J -- "claims.json<br/>findings.json" --> V
+    V --> K
+    K -- "PASS" --> OUT["Verdict + report"]
+    R -. "never executed" .-x HOST["Your machine"]

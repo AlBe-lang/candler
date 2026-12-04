@@ -1,0 +1,19 @@
+sequenceDiagram
+    actor You
+    participant A as Your agent
+    participant I as candler-inspector (subagent)
+    participant G as Guard hook
+    participant C as candler CLI
+    You->>A: Is this safe to install? + link
+    A->>I: Hand off the link
+    I->>C: candler collect
+    Note over C: Inspection marker ON
+    C-->>I: Contact sheets, captions, comments
+    I->>C: candler fetch-repo · candler scan
+    C-->>I: Scan results (untrusted data)
+    I->>G: npx some-tool (nudged by a hidden instruction)
+    G--xI: Denied. The command never runs
+    I->>C: candler verdict · candler check
+    Note over C: PASS, marker OFF
+    I-->>A: Verdict + report path
+    A-->>You: Verdict, reasons, safe install steps

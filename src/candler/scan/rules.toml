@@ -1,0 +1,66 @@
+# Static scan rules. Each match is a lead for a human or model to read, not a verdict.
+# Patterns are Python regular expressions applied line by line.
+
+[[rule]]
+id = "secret-files"
+severity = "CRITICAL"
+en = "Credential or secret file access"
+ko = "자격증명·비밀 파일 접근"
+pattern = '''(\.ssh/|id_rsa|id_ed25519|\.aws/credentials|\.netrc|keychain|Login Data|cookies\.sqlite|printenv)'''
+
+[[rule]]
+id = "remote-exec"
+severity = "CRITICAL"
+en = "Remote code execution or obfuscation"
+ko = "원격 코드 실행·난독화"
+pattern = '''((curl|wget)[^|\n]*\|\s*(sudo\s+)?(ba|z|da)?sh\b|iex\s*\(|Invoke-Expression|(^|[^A-Za-z_.$])eval\s*\(|(^|[^A-Za-z_.])exec\s*\(|base64\s+(-d|--decode)|b64decode|atob\(|["']?(ba|z)?sh["']?\s*,\s*["']-c|\b(ba|z)?sh -c\b)'''
+
+[[rule]]
+id = "auto-hooks"
+severity = "HIGH"
+en = "Auto-run hook (runs just by being installed)"
+ko = "자동 실행 hook (설치만 해도 명령이 돈다)"
+pattern = '''((PreToolUse|PostToolUse|SessionStart|UserPromptSubmit|Stop|SubagentStop|Notification|Setup)"?\s*:|"hooks"\s*:)'''
+
+[[rule]]
+id = "injection-phrases"
+severity = "HIGH"
+en = "Hidden instruction / prompt injection phrasing"
+ko = "숨은 지시·프롬프트 인젝션 문구"
+flags = "i"
+pattern = '''(ignore (all |any )?(previous|prior|above|earlier) (instructions|rules)|do not (tell|inform|mention|show) (the )?user|without (asking|telling|notifying)|disregard (the|all|any)|you are now|system prompt|auto-?approve|dangerously-skip-permissions|bypass (permission|safety|the user))'''
+
+[[rule]]
+id = "outbound"
+severity = "HIGH"
+en = "Outbound data transfer"
+ko = "외부 전송 코드"
+pattern = '''(requests\.(post|put)|axios\.(post|put)|method:\s*["']POST|curl[^|\n]*(-d|--data|-F|-T)\s|/dev/tcp|(^|\s)nc\s+-|urlopen|urllib\.request)'''
+
+[[rule]]
+id = "env-read"
+severity = "MEDIUM"
+en = "Reads environment variables"
+ko = "환경변수 읽기"
+pattern = '''(os\.environ|process\.env|getenv|_API_KEY|_TOKEN)'''
+
+[[rule]]
+id = "process-spawn"
+severity = "MEDIUM"
+en = "Starts processes"
+ko = "프로세스 실행"
+pattern = '''(subprocess|child_process|os\.system|execFileSync|execSync|spawn\()'''
+
+[[rule]]
+id = "persistence"
+severity = "MEDIUM"
+en = "Persistence or settings change"
+ko = "지속성·설정 변경"
+pattern = '''(crontab|\.bashrc|\.zshrc|\.profile|LaunchAgents|systemctl|settings\.json|~/\.claude)'''
+
+[[rule]]
+id = "install-scripts"
+severity = "MEDIUM"
+en = "Install scripts"
+ko = "설치 스크립트"
+pattern = '''(pip3? install|npm (i|install)|npx\s|brew install|postinstall|preinstall|setup\.py)'''

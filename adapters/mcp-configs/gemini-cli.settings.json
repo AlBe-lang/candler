@@ -1,0 +1,10 @@
+{
+  "mcpServers": {
+    "candler": {
+      "command": "candler",
+      "args": ["mcp"],
+      "timeout": 900000,
+      "trust": false
+    }
+  }
+}

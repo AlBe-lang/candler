@@ -1,0 +1,5 @@
+[mcp_servers.candler]
+command = "candler"
+args = ["mcp"]
+startup_timeout_sec = 30
+tool_timeout_sec = 900

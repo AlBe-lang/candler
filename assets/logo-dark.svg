@@ -1,0 +1,21 @@
+<svg width="240" height="64" viewBox="0 0 240 64" fill="none" xmlns="http://www.w3.org/2000/svg">
+  <defs>
+    <radialGradient id="candleGlow" cx="50%" cy="85%" r="65%">
+      <stop offset="0%" stop-color="#F5B041" stop-opacity="0.9"/>
+      <stop offset="65%" stop-color="#E59A3C" stop-opacity="0.25"/>
+      <stop offset="100%" stop-color="#E59A3C" stop-opacity="0"/>
+    </radialGradient>
+  </defs>
+  <!-- 아래에서 올라오는 검란 불빛 -->
+  <ellipse cx="32" cy="52" rx="18" ry="5" fill="url(#candleGlow)"/>
+  <!-- 달걀 실루엣 (온전한 껍질) -->
+  <path d="M32 10C22.5 10 16 23.5 16 35C16 44.5 22.8 51 32 51C41.2 51 48 44.5 48 35C48 23.5 41.5 10 32 10Z"
+        fill="url(#candleGlow)" stroke="#F3F1EC" stroke-width="2.2"/>
+  <!-- 내부 투시 스캔 라인 (깨지지 않은 안쪽의 결함) -->
+  <path d="M24 34H35" stroke="#F5B041" stroke-width="1.8" stroke-linecap="round"/>
+  <path d="M27 39H39" stroke="#F5B041" stroke-width="1.8" stroke-linecap="round" stroke-opacity="0.7"/>
+  <circle cx="38" cy="34" r="1.5" fill="#E06C58"/>
+  <!-- 워드마크 -->
+  <text x="64" y="42" fill="#F3F1EC" font-family="ui-sans-serif, system-ui, -apple-system, sans-serif"
+        font-size="30" font-weight="600" letter-spacing="-0.03em">candler</text>
+</svg>

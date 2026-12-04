@@ -1,0 +1,16 @@
+flowchart TB
+    subgraph ask["Where you ask"]
+        CC["Claude Code<br/>plugin · skill + subagent"]
+        OA["Codex CLI · Gemini CLI<br/>Cursor · OpenCode<br/>shared SKILL.md"]
+        MC["Claude Desktop &<br/>local MCP apps"]
+    end
+    GH{{"Guard hook<br/>Claude Code only"}}
+    subgraph eng["candler engine"]
+        direction LR
+        COL["collect"] --> FET["fetch-repo"] --> SCN["scan"] --> VER["verdict"] --> CHK["check"]
+    end
+    CC --> GH --> eng
+    OA -- "candler CLI" --> eng
+    MC -- "candler mcp" --> eng
+    eng --> EXT["Allowlisted tools only<br/>ffmpeg · ffprobe · git · gallery-dl"]
+    eng --> RUN[("Run folder<br/>report · verdict · evidence")]

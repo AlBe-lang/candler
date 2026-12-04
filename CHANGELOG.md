@@ -1,0 +1,12 @@
+# Changelog
+
+## 0.1.0.dev0 (unreleased)
+- `candler collect`: Instagram Reels, carousels, and image posts; YouTube Shorts and long-form; TikTok (less tested). Captions, subtitles, comments, and contact sheets of what is on screen. Image cards come in at full size without login.
+- `ads.json`: SponsorBlock sponsor segments on YouTube (looked up by a 4-character hash prefix of the video ID), paid-promotion disclosures, product promotion, and affiliate links in the caption, the creator's comments, and subtitles.
+- `candler fetch-repo`: GitHub repositories, `npm:<name>[@ver]`, and `pypi:<name>[==ver]` into a quarantine folder without running anything; registry hashes checked, install-time scripts recorded.
+- `candler scan`, `verdict`, `check`, `report`, `doctor`.
+- No-exec invariant enforced by tests: only `_exec.py` starts processes, and only ffmpeg, ffprobe, and git.
+- Claude Code plugin: `candler` skill, `candler-inspector` subagent, `candler guard` PreToolUse hook.
+- `candler mcp` (extra `candler[mcp]`): stdio MCP server with run-folder-only paths, no cookies, and schema-checked `write_claims` / `write_findings`.
+- JSON Schemas for claims.json and findings.json; shared `skills/candler/SKILL.md` for other local agents; MCP config examples.
+- Korean and English messages and reports.

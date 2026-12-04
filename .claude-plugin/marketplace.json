@@ -1,0 +1,15 @@
+{
+  "$schema": "https://anthropic.com/claude-code/marketplace.schema.json",
+  "name": "candler",
+  "owner": { "name": "AlBe-lang", "url": "https://github.com/AlBe-lang" },
+  "metadata": { "description": "candler: inspect AI tools from short-form video before you install them." },
+  "plugins": [
+    {
+      "name": "candler",
+      "source": "./adapters/claude-code",
+      "description": "Collect, verify, and statically inspect AI techniques shared on Reels, Shorts, and TikTok. Subagent + guard hook. Needs the candler CLI (pipx install candler).",
+      "license": "MIT",
+      "category": "security"
+    }
+  ]
+}

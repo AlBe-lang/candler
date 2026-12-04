@@ -1,0 +1,8 @@
+{
+  "mcpServers": {
+    "candler": {
+      "command": "/ABSOLUTE/PATH/TO/candler",
+      "args": ["mcp"]
+    }
+  }
+}

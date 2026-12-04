@@ -1,0 +1,50 @@
+[build-system]
+requires = ["hatchling>=1.25"]
+build-backend = "hatchling.build"
+
+[project]
+name = "candler"
+version = "0.1.0.dev0"
+description = "Hold viral AI tools up to the light before you run them: collect, verify, and statically inspect AI techniques shared on short-form video."
+readme = "README.md"
+license = "MIT"
+license-files = ["LICENSE"]
+requires-python = ">=3.11"
+authors = [{ name = "AlBe-lang" }]
+keywords = ["security", "ai-agents", "claude-code", "mcp", "static-analysis", "supply-chain", "prompt-injection"]
+classifiers = [
+  "Development Status :: 2 - Pre-Alpha",
+  "Environment :: Console",
+  "Intended Audience :: Developers",
+  "Operating System :: OS Independent",
+  "Programming Language :: Python :: 3",
+  "Programming Language :: Python :: 3 :: Only",
+  "Topic :: Security",
+]
+dependencies = [
+  "yt-dlp>=2025.1",      # Unlicense
+  "Pillow>=10.4",        # MIT-CMU
+  "platformdirs>=4.2",   # MIT
+]
+
+[project.scripts]
+candler = "candler.cli:main"
+
+[project.urls]
+Homepage = "https://github.com/AlBe-lang/candler"
+
+[project.optional-dependencies]
+mcp = [
+  "mcp>=2,<3",          # MIT. FastMCP was renamed MCPServer in 2.x
+]
+
+[dependency-groups]
+dev = ["pytest>=8"]
+
+[tool.hatch.build.targets.wheel]
+packages = ["src/candler"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+markers = ["live: needs network and real posts (skipped by default)"]
+addopts = "-m 'not live'"

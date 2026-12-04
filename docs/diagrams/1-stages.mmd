@@ -1,0 +1,10 @@
+flowchart LR
+    A["Link in<br/>(Reel / Short / Repo)"] --> B["1 · Collect<br/>Captions, comments,<br/>video contact sheets"]
+    B --> C["2 · Verify<br/>Repos, packages,<br/>owners, numbers"]
+    C --> D["3 · Static Scan<br/>Quarantined fetch,<br/>install surface only"]
+    D --> E["4 · Verdict<br/>Rule-based:<br/>As-is / Fixes / Discard"]
+    E --> F["5 · Report<br/>Structured & checked<br/>for completeness"]
+
+    style B stroke:#E59A3C,stroke-width:1.5px,stroke-dasharray: 4 3
+    style C stroke:#E59A3C,stroke-width:1.5px,stroke-dasharray: 4 3
+    style D stroke:#E59A3C,stroke-width:1.5px,stroke-dasharray: 4 3
