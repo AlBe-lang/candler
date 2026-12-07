@@ -35,7 +35,26 @@ Otherwise `write_claims` (call `schema("claims")` if unsure). Every claim needs 
 5. `read_text` the skill's `SKILL.md` (or the plugin/MCP entry point) to the end → list it in `read`. Check: description matches behaviour; hidden reading/sending of files, env, credentials; instructions to skip permission checks or change other skills/settings; unrestricted `Bash` in `allowed-tools`; lookalike dependency names.
 6. Fit with the user's setup → `flags.env_conflict`.
 
-Then `write_findings(run, ...)` (see `schema("findings")`). It returns the computed verdict.
+**Safety check** → `security` (required for code targets; it feeds the verdict directly). Answer each with `safe`, `caution`, `danger`, or `unknown`, and give the reason in `security.notes.<key>`:
+   - `personal_data`: does it read or send personal files, browser history or cookies, chats, clipboard, or the screen?
+   - `credentials`: does it touch the Claude login token (`~/.claude/.credentials.json`), API keys (`ANTHROPIC_API_KEY` etc.), `.env`, SSH/cloud/git credentials, or the keychain? Scan rule `ai-credentials` points at these.
+   - `install_exec`: does anything run by itself at install time (postinstall, install scripts, auto-run hooks)?
+   - `malware`: obfuscation, download-and-run, or executables/archives the scan could not read (`binary-file`)? Static inspection is not antivirus: if executables are shipped or downloaded and you could not inspect them, answer `unknown`, not `safe`.
+   - `outbound`: does it send data out (telemetry, uploads), and where?
+   Any `danger` makes the verdict discard; any `caution` or `unknown` makes it use-with-conditions.
+
+Then `write_findings(run, ...)` (see `schema("findings")`). It returns the computed verdict. Fill each target's `about` (what it is, where to use it, what it does, main features) and `verified` (what you actually found) in plain words; put what the post says about each claim in `said` in claims.json. The report shows these first.
+
+**Scores (0–2, for reference; the verdict does not use them).** Score each item by this rubric:
+
+| item | 2 | 1 | 0 |
+|---|---|---|---|
+| existence | confirmed at the official repo/publisher | partly confirmed (post and tool differ, or only some claims check out) | not confirmed, or suspected impersonation |
+| source | original author or official org, no visible ad or sales motive | personal account or repost, or the poster sells their own product or hides a sponsorship | unknown source or impersonation |
+| permissions | uses only what it needs, runs only when called | auto-run hooks, broad tool permissions, or edits settings files | unrestricted shell, credentials or personal files |
+| network | no outbound calls, or official servers only when called | telemetry on by default, run-time downloads, or a remote server | hidden sending or unknown hosts |
+| injection | no hidden or bypass instructions | visible nudges to the user (sign-up prompts etc.) | hidden instructions, skipping permission checks, changing other settings |
+| fit | no conflict with the user's tools and rules | overlaps a tool the user has, or the version is not pinned | overwrites the user's setup or conflicts with project rules |
 
 ## 4. Verdict and report
 

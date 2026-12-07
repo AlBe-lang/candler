@@ -110,6 +110,9 @@ def check(run: Path, lang: str = "en") -> tuple[list[str], list[str]]:
                    t("check.t_install_ok", lang, n=n), t("check.t_install_missing", lang, n=n))
                 ok(bool(tg.get("read")), t("check.t_read_ok", lang, n=n), t("check.t_read_missing", lang, n=n))
                 ok(isinstance(tg.get("flags"), dict), t("check.t_flags_ok", lang, n=n), t("check.t_flags_missing", lang, n=n))
+                sec = tg.get("security") or {}
+                ok(all(sec.get(k) in verdict.SECURITY_STATUS for k in verdict.SECURITY_KEYS),
+                   t("check.t_security_ok", lang, n=n), t("check.t_security_missing", lang, n=n))
                 s6 = verdict.norm_scores(tg.get("scores"))
                 ok(set(s6) == set(verdict.SCORE_KEYS) and all(v in (0, 1, 2) for v in s6.values()),
                    t("check.t_scores_ok", lang, n=n), t("check.t_scores_bad", lang, n=n))

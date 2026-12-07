@@ -4,33 +4,115 @@
   "title": "candler claims.json",
   "description": "What the post claims. Either at least one claim, or claims = [] with not_applicable explaining what was checked.",
   "type": "object",
-  "required": ["claims"],
+  "required": [
+    "claims"
+  ],
   "properties": {
     "source": {
       "type": "object",
-      "properties": {"url": {"type": "string"}, "uploader": {"type": "string"}, "date": {"type": "string"}}
+      "properties": {
+        "url": {
+          "type": "string"
+        },
+        "uploader": {
+          "type": "string"
+        },
+        "date": {
+          "type": "string"
+        }
+      }
     },
-    "summary": {"type": "string"},
-    "not_applicable": {"type": "string", "minLength": 20},
+    "summary": {
+      "type": "string"
+    },
+    "not_applicable": {
+      "type": "string",
+      "minLength": 20
+    },
     "claims": {
       "type": "array",
       "items": {
         "type": "object",
-        "required": ["id", "type", "name", "status", "evidence"],
+        "required": [
+          "id",
+          "type",
+          "name",
+          "status",
+          "evidence"
+        ],
         "properties": {
-          "id": {"type": "string", "pattern": "^c[0-9]+$"},
-          "type": {"enum": ["skill", "plugin", "mcp", "prompt", "cli", "library", "technique", "metric", "app"]},
-          "name": {"type": "string", "minLength": 1},
-          "claimed_source": {"type": "string"},
-          "install": {"type": "string"},
-          "evidence": {"type": "string", "minLength": 1, "description": "Where it was seen: caption, sheet_02, comment, subtitles ..."},
-          "status": {"enum": ["confirmed", "partial", "no-source", "impersonation", "unmeasured"]},
-          "prompt_text": {"type": "string"}
+          "id": {
+            "type": "string",
+            "pattern": "^c[0-9]+$"
+          },
+          "type": {
+            "enum": [
+              "skill",
+              "plugin",
+              "mcp",
+              "prompt",
+              "cli",
+              "library",
+              "technique",
+              "metric",
+              "app"
+            ]
+          },
+          "name": {
+            "type": "string",
+            "minLength": 1
+          },
+          "claimed_source": {
+            "type": "string"
+          },
+          "install": {
+            "type": "string"
+          },
+          "evidence": {
+            "type": "string",
+            "minLength": 1,
+            "description": "Where it was seen: caption, sheet_02, comment, subtitles ..."
+          },
+          "status": {
+            "enum": [
+              "confirmed",
+              "partial",
+              "no-source",
+              "impersonation",
+              "unmeasured"
+            ]
+          },
+          "prompt_text": {
+            "type": "string"
+          },
+          "said": {
+            "type": "string",
+            "description": "What the post says about it, quoted or closely paraphrased."
+          },
+          "note": {
+            "type": "string"
+          }
         }
       }
     }
   },
-  "if": {"required": ["not_applicable"]},
-  "then": {"properties": {"claims": {"maxItems": 0}}},
-  "else": {"properties": {"claims": {"minItems": 1}}}
+  "if": {
+    "required": [
+      "not_applicable"
+    ]
+  },
+  "then": {
+    "properties": {
+      "claims": {
+        "maxItems": 0
+      }
+    }
+  },
+  "else": {
+    "properties": {
+      "claims": {
+        "minItems": 1
+      }
+    }
+  }
 }

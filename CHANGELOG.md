@@ -10,4 +10,8 @@
 - `candler mcp` (extra `candler[mcp]`): stdio MCP server with run-folder-only paths, no cookies, and schema-checked `write_claims` / `write_findings`.
 - JSON Schemas for claims.json and findings.json; shared `skills/candler/SKILL.md` for other local agents; MCP config examples.
 - Korean and English messages and reports.
-- `report.html` on `candler check` PASS: the answer first (one plain verdict line per target), score bars, then the evidence (findings, captures, on-screen text), with a notice that the report is the user's AI agent's analysis and the decision rests with the user.
+- `report.html` on `candler check` PASS: an app-style page with no scripts. A sidebar lists every inspected tool; each opens its own view (what it is, what the post says vs what was found, security check, can I use it). An overview shows verdict counts in colour and one box per tool with the share of verdict rules passed. Score columns rise with a rubric on hover; evidence and the full report have their own views; the side panel lists every post checked so far. A notice says the report is the user's AI agent's analysis and the decision rests with the user.
+- Safety check in findings.json (`security`: personal data, credentials and tokens, runs on install, malware, outbound), required for code targets and applied by the verdict rules: danger → discard, caution or unknown → use with conditions.
+- Scan rules for AI tokens and API keys, personal data, obfuscated or download-and-run code, and executables or archives the scan cannot read.
+- `about`, `verified`, and `said` fields so each tool is described in plain words; a 0–2 rubric for the reference scores.
+- The "use with fixes" verdict is now called "use with conditions".

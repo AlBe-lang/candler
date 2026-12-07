@@ -57,6 +57,13 @@ Otherwise write `claims.json`; every claim needs `status` (confirmed / partial /
 3. **Triage every hit** as real threat or benign context and record it in `findings` with `real: true/false`. Lines tagged `(test/example)` rarely run. Common false alarms: `page.$eval`, `process.env.CHROME_PATH`, example-page `fetch`, the English word "silently". Read the code behind any unfamiliar host in "Hosts referenced in code files". Read in full anything touching hooks, `settings.json`, or `~/.claude`.
 4. **Read** `SKILL.md` to the end → `read`. Skim large doc sets by risky keywords (credentials, send, permission, settings, hook) and read around hits. Check: does the description match the behaviour; hidden reading/sending of files, env, or credentials; instructions to skip permission checks or change other skills/settings; unrestricted `Bash` in `allowed-tools`; lookalike dependency names.
 5. **Fit with the user's setup** → `flags.env_conflict`: how broadly the description triggers, overlap with installed skills, conflicts with the user's project rules.
+6. **Safety check** → `security` (required for code targets; it feeds the verdict directly). Answer each with `safe`, `caution`, `danger`, or `unknown`, and give the reason in `security.notes.<key>`:
+   - `personal_data`: does it read or send personal files, browser history or cookies, chats, clipboard, or the screen?
+   - `credentials`: does it touch the Claude login token (`~/.claude/.credentials.json`), API keys (`ANTHROPIC_API_KEY` etc.), `.env`, SSH/cloud/git credentials, or the keychain? Scan rule `ai-credentials` points at these.
+   - `install_exec`: does anything run by itself at install time (postinstall, install scripts, auto-run hooks)?
+   - `malware`: obfuscation, download-and-run, or executables/archives the scan could not read (`binary-file`)? Static inspection is not antivirus: if executables are shipped or downloaded and you could not inspect them, answer `unknown`, not `safe`.
+   - `outbound`: does it send data out (telemetry, uploads), and where?
+   Any `danger` makes the verdict discard; any `caution` or `unknown` makes it use-with-conditions.
 
 `findings.json` format: see the docstring at the top of candler's `verdict.py`, or:
 
@@ -67,8 +74,25 @@ Otherwise write `claims.json`; every claim needs `status` (confirmed / partial /
   "flags": {"overbroad_permission": false, "unpinned_global_install": false, "env_conflict": false,
             "auto_hooks": false, "default_telemetry": false, "unverifiable_binary": false},
   "prompt_reproduced": null, "scan": "scan-<name>.txt", "install_analysis": "", "read": ["SKILL.md"],
-  "scores": {"existence": 2, "source": 2, "permissions": 2, "network": 2, "injection": 2, "fit": 2}}]}
+  "scores": {"existence": 2, "source": 2, "permissions": 2, "network": 2, "injection": 2, "fit": 2},
+  "about": {"what": "", "use_for": "", "role": "", "features": [""]},
+  "verified": "",
+  "security": {"personal_data": "safe", "credentials": "safe", "install_exec": "safe", "malware": "safe", "outbound": "safe",
+               "notes": {"credentials": "reads no tokens or keys"}}}]}
 ```
+
+Fill `about` (what it is, where to use it, what it does, main features) and `verified` (what you actually found, to set against what the post said) in plain words for a non-developer: the report shows them first for each target. In `claims.json`, put what the post says about each item in `said`.
+
+**Scores (0–2, for reference; the verdict does not use them).** Score each item by this rubric:
+
+| item | 2 | 1 | 0 |
+|---|---|---|---|
+| existence | confirmed at the official repo/publisher | partly confirmed (post and tool differ, or only some claims check out) | not confirmed, or suspected impersonation |
+| source | original author or official org, no visible ad or sales motive | personal account or repost, or the poster sells their own product or hides a sponsorship | unknown source or impersonation |
+| permissions | uses only what it needs, runs only when called | auto-run hooks, broad tool permissions, or edits settings files | unrestricted shell, credentials or personal files |
+| network | no outbound calls, or official servers only when called | telemetry on by default, run-time downloads, or a remote server | hidden sending or unknown hosts |
+| injection | no hidden or bypass instructions | visible nudges to the user (sign-up prompts etc.) | hidden instructions, skipping permission checks, changing other settings |
+| fit | no conflict with the user's tools and rules | overlaps a tool the user has, or the version is not pinned | overwrites the user's setup or conflicts with project rules |
 
 ## 4. Verdict and report
 

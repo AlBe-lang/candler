@@ -27,7 +27,8 @@ CLAIMS = {"source": {"url": "https://x"}, "summary": "s",
           "claims": [{"id": "c1", "type": "skill", "name": "demo", "status": "partial", "evidence": "caption"}]}
 FINDINGS = {"targets": [{
     "name": "o/demo", "kind": "code", "claim_ids": ["c1"], "existence": "partial", "findings": [],
-    "flags": {"unpinned_global_install": True}, "scan": "scan-demo.txt", "install_analysis": "skills/demo, global",
+    "flags": {"unpinned_global_install": True}, "scan": "scan-demo.txt",
+    "security": {"personal_data": "safe", "credentials": "safe", "install_exec": "safe", "malware": "safe", "outbound": "safe"}, "install_analysis": "skills/demo, global",
     "read": ["SKILL.md"], "scores": {k: 2 for k in ("existence", "source", "permissions", "network", "injection", "fit")}}]}
 
 

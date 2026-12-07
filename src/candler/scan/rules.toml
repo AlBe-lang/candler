@@ -64,3 +64,24 @@ severity = "MEDIUM"
 en = "Install scripts"
 ko = "설치 스크립트"
 pattern = '''(pip3? install|npm (i|install)|npx\s|brew install|postinstall|preinstall|setup\.py)'''
+
+[[rule]]
+id = "ai-credentials"
+severity = "CRITICAL"
+en = "AI tokens, API keys, or developer credentials"
+ko = "AI 토큰·API 키·개발 자격증명 접근"
+pattern = '''(\.claude/\.credentials|\.claude\.json|CLAUDE_CODE_OAUTH_TOKEN|ANTHROPIC_API_KEY|OPENAI_API_KEY|GEMINI_API_KEY|GOOGLE_API_KEY|\.codex/auth|\.git-credentials|\.npmrc|\.pypirc|\.docker/config\.json|\.kube/config|gh/hosts\.yml|find-(generic|internet)-password|(^|[\s"'/])\.env(\.local)?\b)'''
+
+[[rule]]
+id = "personal-data"
+severity = "HIGH"
+en = "Personal data: browser data, messages, clipboard, screen, personal folders"
+ko = "개인정보: 브라우저 데이터·메시지·클립보드·화면·개인 폴더"
+pattern = '''(Library/(Messages|Mail|Safari|Cookies)|Application Support/(Google/Chrome|BraveSoftware|Firefox)|Local State|History\.db|places\.sqlite|pbpaste|clipboardy|navigator\.clipboard\.read|screencapture|AddressBook|Photos Library|~/(Desktop|Documents|Downloads)\b)'''
+
+[[rule]]
+id = "obfuscated-exec"
+severity = "CRITICAL"
+en = "Obfuscated code or download-and-run"
+ko = "난독화 코드·내려받아 바로 실행"
+pattern = '''(chmod\s+(\+x|[0-7]*[157][0-7]*)\s+\S+\s*(&&|;)|new Function\(|Function\(\s*["']return|fromCharCode\((\s*\d+\s*,){8,}|(\\x[0-9a-fA-F]{2}){16,}|(?<!base64,)(?<![A-Za-z0-9+/])[A-Za-z0-9+/]{400,}={0,2})'''

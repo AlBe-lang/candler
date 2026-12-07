@@ -9,6 +9,9 @@ FLAGS = {"overbroad_permission": False, "unpinned_global_install": True, "env_co
          "auto_hooks": False, "default_telemetry": False, "unverifiable_binary": False}
 
 
+SAFE = {k: "safe" for k in ("personal_data", "credentials", "install_exec", "malware", "outbound")}
+
+
 def _state(run):
     runs.write_json(run / "state.json", {"url": "https://example.com/p/1", "collect": {"status": "done"}})
 
@@ -24,7 +27,7 @@ def _full_run(tmp_path, lang="en"):
     (run / "scan-x.txt").write_text("### [INFO]\n", encoding="utf-8")
     runs.write_json(run / "findings.json", {"targets": [{
         "name": "example/skill", "kind": "code", "claim_ids": ["c1"], "existence": "partial", "findings": [],
-        "flags": FLAGS, "scan": "scan-x.txt", "install_analysis": "skills/x only, -g, unpinned",
+        "flags": FLAGS, "security": SAFE, "scan": "scan-x.txt", "install_analysis": "skills/x only, -g, unpinned",
         "read": ["SKILL.md"], "scores": dict(existence=2, source=1, permissions=2, network=2, injection=2, fit=1)}]})
     md = report.skeleton(run, lang).replace("## What could not be verified\n- ", "## What could not be verified\n- dynamic run")
     md = md.replace("## 검증하지 못한 것\n- ", "## 검증하지 못한 것\n- 동적 실행")
@@ -80,3 +83,12 @@ def test_skeleton_contains_verdict_and_sections(tmp_path):
         assert s in md
     assert "조건부 사용" in report.skeleton(run, "ko")
     json.loads((run / "verdict.json").read_text())
+
+
+def test_code_target_needs_safety_check(tmp_path):
+    run = _full_run(tmp_path)
+    fd = runs.read_json(run / "findings.json")
+    del fd["targets"][0]["security"]
+    runs.write_json(run / "findings.json", fd)
+    _, fails = check(run)
+    assert any("security" in f for f in fails)

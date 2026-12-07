@@ -62,6 +62,20 @@ def load_rules() -> list[Rule]:
     return out
 
 
+MAGIC = ((b"\x7fELF", "ELF executable"), (b"MZ", "Windows executable"), (b"\xcf\xfa\xed\xfe", "Mach-O executable"),
+         (b"\xce\xfa\xed\xfe", "Mach-O executable"), (b"\xca\xfe\xba\xbe", "Mach-O/Java binary"),
+         (b"\x00asm", "WebAssembly"), (b"PK\x03\x04", "archive"), (b"\x1f\x8b", "archive"),
+         (b"7z\xbc\xaf", "archive"), (b"Rar!", "archive"))
+
+
+def _binary_kind(data: bytes) -> str | None:
+    """Executables and archives cannot be read by this scan; report them so a person looks."""
+    for magic, kind in MAGIC:
+        if data.startswith(magic):
+            return kind
+    return None
+
+
 def _is_text(data: bytes) -> bool:
     return b"\0" not in data[:8192]
 
@@ -96,9 +110,13 @@ def scan(root: Path, rules: list[Rule] | None = None) -> Report:
         rep.files += 1
         rep.extensions[p.suffix.lower().lstrip(".") or "(none)"] += 1
         if p.stat().st_size > MAX_FILE:
+            rep.hits.append(Hit("unscanned-large", "MEDIUM", rel, 0, f"{p.stat().st_size} bytes, not scanned", False))
             continue
         raw = p.read_bytes()
         if not _is_text(raw):
+            kind = _binary_kind(raw)
+            if kind:
+                rep.hits.append(Hit("binary-file", "HIGH" if kind != "archive" else "MEDIUM", rel, 0, kind, False))
             continue
         text = raw.decode("utf-8", errors="replace")
         example = bool(EXAMPLE.search(rel))
@@ -123,9 +141,12 @@ def to_text(rep: Report, lang: str = "en", rules: list[Rule] | None = None) -> s
     rules = rules or load_rules()
     names = {r.id: (r.ko if lang == "ko" else r.en) for r in rules}
     names["invisible-unicode"] = "보이지 않는 유니코드 문자" if lang == "ko" else "Invisible Unicode characters"
+    names["binary-file"] = ("실행 파일·압축 파일 (내용 검사 못 함, 백신 검사 필요)" if lang == "ko"
+                            else "Executables or archives (contents not inspected; scan with antivirus)")
+    names["unscanned-large"] = "너무 커서 검사하지 않은 파일" if lang == "ko" else "Files too large to scan"
     ex_tag = "(시험·예시)" if lang == "ko" else "(test/example)"
     out: list[str] = []
-    order = [r.id for r in rules] + ["invisible-unicode"]
+    order = [r.id for r in rules] + ["invisible-unicode", "binary-file", "unscanned-large"]
     for rid in order:
         hits = [h for h in rep.hits if h.rule == rid]
         if not hits:
