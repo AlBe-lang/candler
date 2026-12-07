@@ -14,7 +14,7 @@
 </p>
 
 <p align="center">
-  <img alt="상태: 공개 전" src="https://img.shields.io/badge/status-pre--release-E59A3C?style=flat-square">
+  <a href="https://pypi.org/project/candler/"><img alt="PyPI" src="https://img.shields.io/pypi/v/candler?style=flat-square&color=E59A3C"></a>
   <img alt="Python 3.11+" src="https://img.shields.io/badge/python-3.11+-3776AB?style=flat-square">
   <img alt="macOS, Linux, Windows" src="https://img.shields.io/badge/platform-macOS%20%7C%20Linux%20%7C%20Windows-555555?style=flat-square">
   <img alt="MIT 라이선스" src="https://img.shields.io/badge/license-MIT-4C8C64?style=flat-square">
@@ -37,6 +37,10 @@
 ## 링크 하나 넣으면, 판정 하나
 
 인스타그램 릴스·카드뉴스, 유튜브 쇼츠·영상, 틱톡 링크를 코딩 에이전트에 붙여 넣으세요(CLI로 직접 실행해도 됩니다). GitHub 저장소나 npm·PyPI 패키지를 바로 지정할 수도 있습니다. `candler`는 화면에 실제로 나온 내용을 모으고, 주장이 사실인지 확인하고, 설치될 코드를 실행하지 않은 채 들여다본 뒤, 규칙에 따라 **바로 설치**, **조건부 사용**, **폐기** 중 하나로 판정합니다.
+
+<p align="center"><img alt="디자인 도구 다섯 개를 추천하는 릴스를 candler로 검사한 화면: 판정, 도구별 화면, 보안 점검, 점수" src="https://raw.githubusercontent.com/AlBe-lang/candler/main/assets/demo.gif" width="100%"></p>
+
+<p align="center"><sub>디자인 도구 다섯 개를 추천한 릴스를 실제로 검사한 화면입니다(게시자는 가리고 영어 보고서로 표시). 더 보기: <a href="https://github.com/AlBe-lang/candler/blob/main/docs/examples.ko.md">실제 검사 사례</a>.</sub></p>
 
 > **예시 출력** — `candler` 검증 한 번의 결과 모양입니다(이름과 숫자는 지어낸 것).
 > ```text

@@ -14,7 +14,7 @@
 </p>
 
 <p align="center">
-  <img alt="Status: Pre-release" src="https://img.shields.io/badge/status-pre--release-E59A3C?style=flat-square">
+  <a href="https://pypi.org/project/candler/"><img alt="PyPI" src="https://img.shields.io/pypi/v/candler?style=flat-square&color=E59A3C"></a>
   <img alt="Python 3.11+" src="https://img.shields.io/badge/python-3.11+-3776AB?style=flat-square">
   <img alt="Platforms: macOS, Linux, Windows" src="https://img.shields.io/badge/platform-macOS%20%7C%20Linux%20%7C%20Windows-555555?style=flat-square">
   <img alt="License: MIT" src="https://img.shields.io/badge/license-MIT-4C8C64?style=flat-square">
@@ -37,6 +37,10 @@
 ## One link in, one verdict out
 
 Paste an Instagram Reel or carousel, a YouTube Short or video, or a TikTok link into your coding agent (or run the CLI directly). You can also point it straight at a GitHub repository or an npm / PyPI package. `candler` pulls what is actually on screen, verifies the claims, statically inspects what would be installed, and hands back a rule-based decision: **Install as-is**, **Use with conditions**, or **Discard**.
+
+<p align="center"><img alt="candler inspecting a Reel that recommends five AI design tools: verdicts, a per-tool view, the security check, and scores" src="https://raw.githubusercontent.com/AlBe-lang/candler/main/assets/demo.gif" width="100%"></p>
+
+<p align="center"><sub>A real inspection of a Reel that recommends five design tools (creator hidden, report shown in English). More: <a href="https://github.com/AlBe-lang/candler/blob/main/docs/examples.md">real inspection examples</a>.</sub></p>
 
 > **Illustrative output** — the shape of a finished `candler` run (names and numbers are made up):
 > ```text
