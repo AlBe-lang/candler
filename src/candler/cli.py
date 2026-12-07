@@ -134,7 +134,18 @@ def cmd_doctor(args) -> int:
     return 1 if missing_required else 0
 
 
+def _utf8_streams() -> None:
+    """Windows consoles default to a legacy code page; scan output and Korean messages need UTF-8."""
+    for stream in (sys.stdout, sys.stderr):
+        if (getattr(stream, "encoding", "") or "").lower().replace("-", "") != "utf8" and hasattr(stream, "reconfigure"):
+            try:
+                stream.reconfigure(encoding="utf-8", errors="replace")
+            except (ValueError, OSError):
+                pass
+
+
 def main(argv: list[str] | None = None) -> int:
+    _utf8_streams()
     p = argparse.ArgumentParser(prog="candler", description="Hold viral AI tools up to the light before you run them.")
     p.add_argument("--version", action="version", version=f"candler {__version__}")
     p.add_argument("--lang", choices=["ko", "en"], help="message and report language (default: config, then en)")
