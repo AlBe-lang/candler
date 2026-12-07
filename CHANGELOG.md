@@ -15,3 +15,5 @@
 - Scan rules for AI tokens and API keys, personal data, obfuscated or download-and-run code, and executables or archives the scan cannot read.
 - `about`, `verified`, and `said` fields so each tool is described in plain words; a 0–2 rubric for the reference scores.
 - The "use with fixes" verdict is now called "use with conditions".
+- `--lang` also works after the subcommand (`candler check <run> --lang ko`).
+- The `candler-inspector` subagent returns the filled-in report as text; the main conversation saves `report.md` and reruns `candler check` to build `report.html`, since Claude Code does not let subagents write report files.

@@ -22,9 +22,10 @@ Rules:
 - **Install nothing.** Installing or modifying happens in the main conversation after the user chooses.
 - You cannot ask the user questions. If only the user can provide something (e.g. DM content), list it under "Needs from user" and finish everything else.
 - Keep fixing until `candler check` prints PASS. If it cannot pass, report the failing items verbatim.
+- Do not write the body of `report.md` yourself: Claude Code does not let subagents write report files. Let `candler report` write the skeleton, then return the filled-in report as text (below). The main conversation saves it and runs `candler check` again, which rebuilds `report.html`.
 - Use the language the user wrote in (pass `--lang ko` to candler for Korean).
 
-Your final answer is the only thing the main conversation sees. Keep it under 20 lines, in this shape:
+Your final answer is the only thing the main conversation sees. Start with a summary under 20 lines, in this shape:
 
 ```
 Verdict: <target → verdict, for each target> (or Not applicable)
@@ -32,8 +33,10 @@ Why: <2–3 key reasons>
 Watch out: <what to disable or avoid before installing: telemetry, auto-run hooks, global install. Omit if none>
 Not verified: <1–3 lines>
 Needs from user: <only if needed>
-Report: <absolute path to report.html> (written by candler check on PASS; the main conversation opens it)
+Run: <absolute path to the run folder>
 Check: <last line of candler check>
 ```
 
-Do not include images, raw scan output, or long quotes.
+Then the full `report.md` in one fenced `markdown` block: the skeleton from `candler report` with every section filled in (claims, scores, findings, where it fits, how to install, ideas, what could not be verified). Keep the verdict lines exactly as `candler report` wrote them.
+
+Do not include images, raw scan output, or long quotes in either part.

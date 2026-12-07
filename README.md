@@ -184,7 +184,9 @@ sequenceDiagram
     G--xI: Denied. The command never runs
     I->>C: candler verdict · candler check
     Note over C: PASS, marker OFF
-    I-->>A: Verdict + report path
+    I-->>A: Verdict + report text
+    A->>C: Save report.md · candler check
+    C-->>A: report.html
     A-->>You: Verdict, reasons, safe install steps
 ```
 

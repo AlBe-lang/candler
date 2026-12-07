@@ -182,7 +182,9 @@ sequenceDiagram
     G--xI: 차단. 명령은 실행되지 않음
     I->>C: candler verdict · candler check
     Note over C: PASS, 표시 끔
-    I-->>A: 판정 + 리포트 경로
+    I-->>A: 판정 + 리포트 본문
+    A->>C: report.md 저장 · candler check
+    C-->>A: report.html
     A-->>You: 판정, 이유, 안전한 설치 방법
 ```
 
