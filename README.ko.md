@@ -207,16 +207,14 @@ sequenceDiagram
 
 ---
 
-## 설치 (공개 전)
-
-> `candler`는 개발 중이며 아직 PyPI에 없습니다. GitHub에서 설치하세요.
+## 설치
 
 **1. CLI 설치** (macOS·Linux·Windows, Python 3.11 이상)
 
 ```bash
-pipx install git+https://github.com/AlBe-lang/candler
+pipx install candler
 # MCP 서버까지
-pipx install 'candler[mcp] @ git+https://github.com/AlBe-lang/candler'
+pipx install 'candler[mcp]'
 ```
 
 `ffmpeg`과 `git`이 PATH에 있어야 합니다. `candler doctor`로 확인하세요.
@@ -234,7 +232,7 @@ Claude Code:
 npx skills add AlBe-lang/candler
 ```
 
-로컬 MCP 클라이언트 (Claude Desktop, Gemini CLI, Codex CLI, Antigravity): MCP 추가 설치(`pipx install 'candler[mcp] @ git+https://github.com/AlBe-lang/candler'`) 후 클라이언트에 `candler mcp`를 등록하세요. 설정 예시: [adapters/mcp-configs](https://github.com/AlBe-lang/candler/blob/main/adapters/mcp-configs/).
+로컬 MCP 클라이언트 (Claude Desktop, Gemini CLI, Codex CLI, Antigravity): MCP 추가 설치(`pipx install 'candler[mcp]'`) 후 클라이언트에 `candler mcp`를 등록하세요. 설정 예시: [adapters/mcp-configs](https://github.com/AlBe-lang/candler/blob/main/adapters/mcp-configs/).
 
 ---
 

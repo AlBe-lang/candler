@@ -3,7 +3,7 @@
 `candler mcp` runs a local stdio MCP server. It needs the MCP extra:
 
 ```bash
-pipx install 'candler[mcp] @ git+https://github.com/AlBe-lang/candler'
+pipx install 'candler[mcp]'
 candler doctor
 ```
 

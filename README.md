@@ -209,16 +209,14 @@ Sources: Instagram (Reels, carousels, image posts) and YouTube (Shorts, long-for
 
 ---
 
-## Installation (pre-release)
-
-> `candler` is in active development and not on PyPI yet. Install it from GitHub.
+## Installation
 
 **1. Install the CLI** (Python 3.11+ on macOS, Linux, or Windows)
 
 ```bash
-pipx install git+https://github.com/AlBe-lang/candler
+pipx install candler
 # with the MCP server
-pipx install 'candler[mcp] @ git+https://github.com/AlBe-lang/candler'
+pipx install 'candler[mcp]'
 ```
 
 `ffmpeg` and `git` must be on your PATH. Run `candler doctor` to check.
@@ -236,7 +234,7 @@ Other local coding agents (Codex CLI, Gemini CLI, Cursor, OpenCode):
 npx skills add AlBe-lang/candler
 ```
 
-Local MCP clients (Claude Desktop, Gemini CLI, Codex CLI, Antigravity): install the MCP extra (`pipx install 'candler[mcp] @ git+https://github.com/AlBe-lang/candler'`) and add `candler mcp` to your client. Config examples: [adapters/mcp-configs](https://github.com/AlBe-lang/candler/blob/main/adapters/mcp-configs/).
+Local MCP clients (Claude Desktop, Gemini CLI, Codex CLI, Antigravity): install the MCP extra (`pipx install 'candler[mcp]'`) and add `candler mcp` to your client. Config examples: [adapters/mcp-configs](https://github.com/AlBe-lang/candler/blob/main/adapters/mcp-configs/).
 
 ---
 

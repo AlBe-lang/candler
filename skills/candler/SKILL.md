@@ -7,7 +7,7 @@ description: Inspect an AI technique (prompt, agent skill, plugin, MCP server, i
 
 Engine: the `candler` CLI does the deterministic work (collect, quarantine fetch, scan, verdict, completeness check). You do the judgment: read the on-screen text, write the claims and findings, tell real threats from false alarms. Reply in the user's language; pass `--lang ko` to candler when the user writes Korean.
 
-If `candler` is not on PATH: tell the user to install it (`pipx install git+https://github.com/AlBe-lang/candler`) and run `candler doctor`. Stop until it is installed.
+If `candler` is not on PATH: tell the user to install it (`pipx install candler`) and run `candler doctor`. Stop until it is installed.
 
 ## Never run these during an inspection
 

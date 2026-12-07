@@ -267,7 +267,7 @@ def main() -> int:
         server = build()
     except ImportError:
         import sys
-        print("candler mcp needs the MCP SDK: pipx install 'candler[mcp] @ git+https://github.com/AlBe-lang/candler'",
+        print("candler mcp needs the MCP SDK: pipx install 'candler[mcp]'",
               file=sys.stderr)
         return 1
     server.run("stdio")

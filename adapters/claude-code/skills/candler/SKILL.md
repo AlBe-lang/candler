@@ -9,7 +9,7 @@ Engine: the `candler` CLI does the deterministic work (collect, quarantine fetch
 
 **In the main conversation, do not run the inspection yourself.** Hand the link to the `candler-inspector` subagent (Agent tool) so contact sheets and scan output stay out of the main context. It returns a short summary and the filled-in report as text (subagents cannot write report files). Save that text to `<run>/report.md`, run `candler check <run>` so `report.html` is rebuilt from it, open `report.html`, relay the verdict, then ask the user what to do. Install nothing until the user chooses.
 
-If `candler` is not on PATH: tell the user to install it (`pipx install git+https://github.com/AlBe-lang/candler`) and run `candler doctor`. Without it the guard hook is inactive.
+If `candler` is not on PATH: tell the user to install it (`pipx install candler`) and run `candler doctor`. Without it the guard hook is inactive.
 
 ## 0. Rules
 
