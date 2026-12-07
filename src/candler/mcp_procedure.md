@@ -41,5 +41,5 @@ Then `write_findings(run, ...)` (see `schema("findings")`). It returns the compu
 
 1. **Use the computed verdict as is.** Put any extra opinion in the report body.
 2. `start_report(run)` gives the skeleton with every required section. Fill it: claims, scores, findings, where it fits, how to install, ideas, what could not be verified (never empty).
-3. `write_report(run, markdown, title)`, then `check(run)`. Fix and repeat until it says **PASS**. Never call the inspection done before PASS.
-4. Tell the user: the verdict, 2–3 key reasons, and the choices (install / use with fixes / discard). If they install: pin the version, set `DO_NOT_TRACK=1` where supported. Install nothing yourself unless the user chooses to.
+3. `write_report(run, markdown, title)`, then `check(run)`. Fix and repeat until it says **PASS**. Never call the inspection done before PASS. PASS also writes `report.html` (report plus evidence captures); give the user its path and open it if your client can.
+4. Tell the user: the verdict, 2–3 key reasons, and the choices (install / use with conditions / discard). If they install: pin the version, set `DO_NOT_TRACK=1` where supported. Install nothing yourself unless the user chooses to.

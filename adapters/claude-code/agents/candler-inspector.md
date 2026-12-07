@@ -32,7 +32,7 @@ Why: <2–3 key reasons>
 Watch out: <what to disable or avoid before installing: telemetry, auto-run hooks, global install. Omit if none>
 Not verified: <1–3 lines>
 Needs from user: <only if needed>
-Report: <absolute path to report.md>
+Report: <absolute path to report.html> (written by candler check on PASS; the main conversation opens it)
 Check: <last line of candler check>
 ```
 

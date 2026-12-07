@@ -36,7 +36,7 @@
 
 ## One link in, one verdict out
 
-Paste an Instagram Reel or carousel, a YouTube Short or video, or a TikTok link into your coding agent (or run the CLI directly). You can also point it straight at a GitHub repository or an npm / PyPI package. `candler` pulls what is actually on screen, verifies the claims, statically inspects what would be installed, and hands back a rule-based decision: **Install as-is**, **Use with fixes**, or **Discard**.
+Paste an Instagram Reel or carousel, a YouTube Short or video, or a TikTok link into your coding agent (or run the CLI directly). You can also point it straight at a GitHub repository or an npm / PyPI package. `candler` pulls what is actually on screen, verifies the claims, statically inspects what would be installed, and hands back a rule-based decision: **Install as-is**, **Use with conditions**, or **Discard**.
 
 > **Illustrative output** — the shape of a finished `candler` run (names and numbers are made up):
 > ```text
@@ -97,7 +97,7 @@ flowchart LR
 | **1. Collect** | Extracts captions, subtitles, comments, and on-screen text from Reels, Shorts, long videos, or carousels. Turns video into contact sheets so the model can read commands that only appear on screen. Flags DM-gating ("comment X for the link"), link-in-bio redirects, shortened URLs, and sponsored posts. |
 | **2. Verify** | Checks whether the mentioned repos, packages, maintainers, and headline claims ("33k stars", "official", "free") match reality. Flags lookalike and impersonation names. |
 | **3. Inspect without running** | Fetches target code into quarantine with git hooks, submodules, and install scripts disabled. Statically scans only what would actually be installed for hidden instructions, auto-run hooks, outbound hosts, telemetry, over-broad permissions, invisible Unicode, and runtime-fetched binaries. |
-| **4. Verdict** | Applies explicit rules—not vibes—to assign **Install as-is**, **Use with fixes**, **Discard**, or **Not applicable** (when the post contains no AI technique at all). |
+| **4. Verdict** | Applies explicit rules—not vibes—to assign **Install as-is**, **Use with conditions**, **Discard**, or **Not applicable** (when the post contains no AI technique at all). |
 | **5. Report** | Produces a structured report: claims table, scores, findings, where the tool fits, how to install safely, and what could not be verified. A built-in completeness checker refuses to mark a run done until every required section is present. |
 
 
@@ -266,6 +266,17 @@ Local MCP clients (Claude Desktop, Gemini CLI, Codex CLI, Antigravity): install 
 - **The guard hook exists only in Claude Code.** In other agents, `candler` itself still never executes the target, but stopping the agent from running commands depends on that agent's own permission settings.
 - **Walled content.** Private posts, DM-gated links, and login-walled videos cannot be fully checked unless you opt in with a dedicated secondary browser profile or paste the destination link yourself. Replies under comments are often not retrievable.
 - **Model judgment varies.** Collection, scanning, and verdict rules are deterministic, but reading on-screen text and separating real threats from false alarms rely on your model. Always read the "What could not be verified" section.
+
+---
+
+## Disclaimer
+
+Every report is written by **your AI agent** (Claude Code, Codex, Gemini CLI, or another agent you connect) following the candler procedure. candler collects material, scans it, and applies fixed verdict rules, but the claims, scores, findings, and wording in a report are that agent's analysis, not statements by candler or its authors.
+
+- Reports are provided for information only, **without warranty of any kind**, as stated in the [MIT License](https://github.com/AlBe-lang/candler/blob/main/LICENSE).
+- A "use" verdict is not a guarantee that a tool is safe, and a "do not use" verdict is not a claim about its authors' intent.
+- **You** decide whether to install or use anything, and you are responsible for that decision and its consequences.
+- Each HTML report repeats this notice at the top and bottom.
 
 ---
 

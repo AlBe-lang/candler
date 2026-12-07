@@ -87,8 +87,8 @@ Otherwise write `claims.json`; every claim needs `status` (confirmed / partial /
 1. `candler verdict "$RUN"`. **Use the computed verdict as is.** Put any extra opinion (e.g. "I'd hold off") in the report body.
 2. `candler report "$RUN"` writes the skeleton with every required section; fill it in (claims, scores, findings, where it fits, how to install, ideas, what could not be verified — never empty).
 3. Add a line to `<runs>/index.md`: date | name | verdict | report path.
-4. `candler check "$RUN"` until it prints **PASS**. Never call a run done while it fails. PASS turns the inspection marker off; to stop early, `candler end`.
-5. Tell the user the verdict, 2–3 key reasons, and the choices (install / use with fixes / discard). If they install: pin the version, set `DO_NOT_TRACK=1` where supported, and confirm the installed files match the inspected ones (`diff -rq`).
+4. `candler check "$RUN"` until it prints **PASS**. Never call a run done while it fails. PASS turns the inspection marker off and writes `report.html` (the report plus the evidence captures and on-screen text); to stop early, `candler end`.
+5. Open `report.html` for the user (`open` on macOS, `xdg-open` on Linux, `start` on Windows), then tell the user the verdict, 2–3 key reasons, and the choices (install / use with conditions / discard). If they install: pin the version, set `DO_NOT_TRACK=1` where supported, and confirm the installed files match the inspected ones (`diff -rq`).
 
 ## 5. Custom fixes (only on request)
 

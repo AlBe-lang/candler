@@ -55,7 +55,7 @@ def test_collect_only_fails_with_specific_items(tmp_path):
 
 def test_report_without_computed_verdict_fails(tmp_path):
     run = _full_run(tmp_path)
-    md = (run / "report.md").read_text(encoding="utf-8").replace("Use with fixes", "Looks fine")
+    md = (run / "report.md").read_text(encoding="utf-8").replace("Use with conditions", "Looks fine")
     (run / "report.md").write_text(md, encoding="utf-8")
     _, fails = check(run, "en")
     assert any("computed verdict" in f for f in fails)
@@ -76,7 +76,7 @@ def test_skeleton_contains_verdict_and_sections(tmp_path):
     run = _full_run(tmp_path)
     md = report.skeleton(run, "en")
     for s in ("## Claims", "## Scores", "## Findings", "## Where it fits", "## How to install",
-              "## What could not be verified", "Use with fixes"):
+              "## What could not be verified", "Use with conditions"):
         assert s in md
-    assert "고쳐서 사용" in report.skeleton(run, "ko")
+    assert "조건부 사용" in report.skeleton(run, "ko")
     json.loads((run / "verdict.json").read_text())

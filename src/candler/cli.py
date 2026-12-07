@@ -81,6 +81,9 @@ def cmd_check(args) -> int:
         return 1
     if runs.clear_active(run.parent, run):
         print(f"  · {t('check.marker_off', cfg.lang)}")
+    from candler import report_html
+    if (page := report_html.write(run, cfg.lang)):
+        print(f"  · {t('check.html_written', cfg.lang, path=page)}")
     print(t("check.pass", cfg.lang, n=len(oks)))
     return 0
 

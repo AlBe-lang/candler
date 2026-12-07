@@ -84,13 +84,13 @@ def test_full_flow_to_pass(run):
     out = m.scan(RUN, "quarantine/repo", "demo")
     assert (run / "scan-demo.txt").is_file() and out.startswith("saved scan-demo.txt")
     out = m.write_findings(RUN, FINDINGS)
-    assert "Use with fixes" in out
+    assert "Use with conditions" in out
     md = m.start_report(RUN)
     assert "## Claims" in md
     md = md.replace("## What could not be verified\n- ", "## What could not be verified\n- dynamic behaviour")
     m.write_report(RUN, md, "demo | skill")
     idx = (run.parent / "index.md").read_text()
-    assert RUN in idx and "demo / skill" in idx and "Use with fixes" in idx
+    assert RUN in idx and "demo / skill" in idx and "Use with conditions" in idx
     m.write_report(RUN, md, "demo")  # second write does not duplicate the index line
     assert (run.parent / "index.md").read_text().count(RUN) == 1
     assert m.check(RUN).startswith("PASS")

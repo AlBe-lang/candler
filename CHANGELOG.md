@@ -10,3 +10,4 @@
 - `candler mcp` (extra `candler[mcp]`): stdio MCP server with run-folder-only paths, no cookies, and schema-checked `write_claims` / `write_findings`.
 - JSON Schemas for claims.json and findings.json; shared `skills/candler/SKILL.md` for other local agents; MCP config examples.
 - Korean and English messages and reports.
+- `report.html` on `candler check` PASS: the answer first (one plain verdict line per target), score bars, then the evidence (findings, captures, on-screen text), with a notice that the report is the user's AI agent's analysis and the decision rests with the user.

@@ -222,7 +222,9 @@ def check(run: str) -> str:
     if fails:
         return "FAIL\n" + "\n".join(f"✗ {f}" for f in fails)
     runs.clear_active(r.parent, r)
-    return f"PASS ({len(oks)} items)"
+    from candler import report_html
+    page = report_html.write(r, _cfg().lang)
+    return f"PASS ({len(oks)} items)" + (f"\nHTML report: {page} (open it for the user)" if page else "")
 
 
 def status() -> str:
