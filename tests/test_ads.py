@@ -27,6 +27,14 @@ def test_words_and_links(tmp_path):
     assert out["summary"] == ["disclosure", "promo", "affiliate_links"]
 
 
+def test_purchase_words_need_selling_context(tmp_path):
+    """A UI tip that mentions a checkout button is not a sales pitch."""
+    tip = "스와이프 버튼: 결제나 주문 확정처럼 한 번 더 확인이 필요한 화면에 어울려요\n구매 버튼은 눈에 띄게"
+    assert ads.collect(_info(description=tip), tmp_path, "ig")["promo"] == []
+    pitch = ads.collect(_info(description="구매 링크는 프로필에\n결제하기 누르면 바로 시작"), tmp_path, "ig")["promo"]
+    assert [p["line"] for p in pitch] == [1, 2]
+
+
 def test_clean_post_has_empty_summary(tmp_path):
     assert ads.collect(_info(description="how I set up my editor"), tmp_path, "yt", online=False)["summary"] == []
 

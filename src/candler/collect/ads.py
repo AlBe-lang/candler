@@ -24,7 +24,7 @@ DISCLOSURE = re.compile(
     r"(유료\s*광고|광고\s*포함|#광고|\[광고\]|협찬|제작\s*지원|지원을\s*받아|원고료|소정의|"
     r"paid partnership|paid promotion|sponsored|#ad\b|#sponsor|\bad:|in partnership with)", re.I)
 PROMO = re.compile(
-    r"(전자책|강의|클래스|강좌|쿠폰|할인|구매|결제|프로모션|파트너스|"
+    r"(전자책|강의|클래스|강좌|쿠폰|할인|구매\s*(?:링크|하기|처|문의)|결제\s*(?:링크|하기|페이지)|프로모션|파트너스|"
     r"e-?book|course|discount|coupon|promo code|use code|affiliate|% off|buy now)", re.I)
 AFFILIATE = re.compile(
     r"((?:https?://)?(?:link\.coupang\.com|coupa\.ng|amzn\.to|s\.click\.aliexpress\.com|a\.aliexpress\.com)/\S*"
